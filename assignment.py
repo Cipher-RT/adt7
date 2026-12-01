@@ -12,6 +12,7 @@ def Initialise():
     global LinkedList, FirstEmpty, FirstNode
     for x in range(10):
         LinkedList.append([-1, x + 1])
+    LinkedList[9][1] = -1
     FirstEmpty = 0
     FirstNode = -1
     pass
@@ -52,6 +53,28 @@ def OutputNodes():
 # Exercise 2
 def InsertInOrder(Item):
     # Write your code here
+    global LinkedList,FirstNode,FirstEmpty
+    try:
+        if IsFull() == True:
+            return False
+        NewNode=FirstEmpty
+        FirstEmpty=LinkedList[NewNode][1]
+        LinkedList[NewNode][0]=Item
+        prev=-1
+        cur=FirstNode
+        while cur !=-1 and LinkedList[cur][0]<=Item:
+            prev=cur
+            cur=LinkedList[cur][1]
+            if prev==-1:
+                LinkedList[NewNode][1]=FirstNode
+                LinkedList[prev][1]=NewNode
+            else:
+                LinkedList[NewNode][1]=cur
+                LinkedList[prev][1]=NewNode
+        return True
+    except:
+        print("Error")
+        return False
     pass
 
 
