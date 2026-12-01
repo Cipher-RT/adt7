@@ -108,6 +108,20 @@ def Delete(Item):
 # Exercise 4
 def LoadFromFile(FileName):
     # Write your code here
+    Initialise()
+    count = 0
+    try:
+        File = open(FileName, "r")
+        Line = File.readline().strip()
+        while Line != "":
+            if InsertInOrder(int(Line)) == True:
+                count = count + 1
+            Line = File.readline().strip()
+        File.close()
+    except:
+        print("File not found")
+        return -1
+    return count
     pass
 
 
