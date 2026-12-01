@@ -91,11 +91,13 @@ def Delete(Item):
             cur = LinkedList[cur][1]
         if cur == -1:
             return False
+        if prev == -1:
+            FirstNode = LinkedList[cur][1]
         else:
-            LinkedList[prev][1]=LinkedList[cur][1]
-        LinkedList[cur][0]=-1
-        LinkedList[cur][1]=FirstEmpty
-        FirstEmpty=cur
+            LinkedList[prev][1] = LinkedList[cur][1]
+        LinkedList[cur][0] = -1
+        LinkedList[cur][1] = FirstEmpty
+        FirstEmpty = cur
         return True
     except:
         print("error")
