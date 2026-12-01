@@ -10,7 +10,7 @@ FirstEmpty = 0
 def Initialise():
     # Write your code here
     global LinkedList, FirstEmpty, FirstNode
-    LinkedList=[]
+    LinkedList = []
     for x in range(10):
         LinkedList.append([-1, x + 1])
     LinkedList[9][1] = -1
@@ -45,7 +45,7 @@ def OutputNodes():
             cur_pointer = FirstNode
             while cur_pointer != -1:
                 print(LinkedList[cur_pointer][0])
-                cur_pointer=LinkedList[cur_pointer][1]
+                cur_pointer = LinkedList[cur_pointer][1]
     except:
         ("Error")
     pass
@@ -54,24 +54,24 @@ def OutputNodes():
 # Exercise 2
 def InsertInOrder(Item):
     # Write your code here
-    global LinkedList,FirstNode,FirstEmpty
+    global LinkedList, FirstNode, FirstEmpty
     try:
         if IsFull() == True:
             return False
-        NewNode=FirstEmpty
-        FirstEmpty=LinkedList[NewNode][1]
-        LinkedList[NewNode][0]=Item
-        prev=-1
-        cur=FirstNode
-        while cur !=-1 and LinkedList[cur][0]<=Item:
-            prev=cur
-            cur=LinkedList[cur][1]
-        if prev==-1:
-            LinkedList[NewNode][1]=FirstNode
-            FirstNode=NewNode
+        NewNode = FirstEmpty
+        FirstEmpty = LinkedList[NewNode][1]
+        LinkedList[NewNode][0] = Item
+        prev = -1
+        cur = FirstNode
+        while cur != -1 and LinkedList[cur][0] <= Item:
+            prev = cur
+            cur = LinkedList[cur][1]
+        if prev == -1:
+            LinkedList[NewNode][1] = FirstNode
+            FirstNode = NewNode
         else:
-            LinkedList[NewNode][1]=cur
-            LinkedList[prev][1]=NewNode
+            LinkedList[NewNode][1] = cur
+            LinkedList[prev][1] = NewNode
         return True
     except:
         print("Error")
@@ -82,6 +82,24 @@ def InsertInOrder(Item):
 # Exercise 3
 def Delete(Item):
     # Write your code here
+    global LinkedList, FirstNode, FirstEmpty
+    try:
+        prev = -1
+        cur = FirstNode
+        while cur != -1 and LinkedList[cur][0] != Item:
+            prev = cur
+            cur = LinkedList[cur][1]
+        if cur == -1:
+            return False
+        else:
+            LinkedList[prev][1]=LinkedList[cur][1]
+        LinkedList[cur][0]=-1
+        LinkedList[cur][1]=FirstEmpty
+        FirstEmpty=cur
+        return True
+    except:
+        print("error")
+        return False
     pass
 
 
