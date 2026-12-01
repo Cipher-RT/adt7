@@ -10,6 +10,7 @@ FirstEmpty = 0
 def Initialise():
     # Write your code here
     global LinkedList, FirstEmpty, FirstNode
+    LinkedList=[]
     for x in range(10):
         LinkedList.append([-1, x + 1])
     LinkedList[9][1] = -1
@@ -67,7 +68,7 @@ def InsertInOrder(Item):
             cur=LinkedList[cur][1]
             if prev==-1:
                 LinkedList[NewNode][1]=FirstNode
-                LinkedList[prev][1]=NewNode
+                FirstNode=NewNode
             else:
                 LinkedList[NewNode][1]=cur
                 LinkedList[prev][1]=NewNode
