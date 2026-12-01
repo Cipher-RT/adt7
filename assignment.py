@@ -128,4 +128,13 @@ def LoadFromFile(FileName):
 # Exercise 5
 def Reverse():
     # Write your code here
+    global LinkedList, FirstNode
+    prev = -1
+    cur = FirstNode
+    while cur != -1:
+        Nextnode = LinkedList[cur][1]
+        LinkedList[cur][1] = prev
+        prev = cur
+        cur = Nextnode
+    FirstNode = prev
     pass
