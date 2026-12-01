@@ -66,12 +66,12 @@ def InsertInOrder(Item):
         while cur !=-1 and LinkedList[cur][0]<=Item:
             prev=cur
             cur=LinkedList[cur][1]
-            if prev==-1:
-                LinkedList[NewNode][1]=FirstNode
-                FirstNode=NewNode
-            else:
-                LinkedList[NewNode][1]=cur
-                LinkedList[prev][1]=NewNode
+        if prev==-1:
+            LinkedList[NewNode][1]=FirstNode
+            FirstNode=NewNode
+        else:
+            LinkedList[NewNode][1]=cur
+            LinkedList[prev][1]=NewNode
         return True
     except:
         print("Error")
